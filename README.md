@@ -1,74 +1,29 @@
 # Roblox Studio: Codes
 
-Codes players can type at the bottom of **SETTINGS** in *Last Man Standing*. The game reads [`Codes.json`](Codes.json) while it runs, so a change here reaches every server without a restart or a publish.
+Codes for my Roblox games, one folder per game. A game reads its own file while it runs, so a new code reaches every server without a restart or a publish.
 
 ## Contents
 
-- [Codes right now](#codes-right-now)
-- [Add a code](#add-a-code)
-- [What a code can hold](#what-a-code-can-hold)
-- [Change or stop a code](#change-or-stop-a-code)
-- [Titles you can give](#titles-you-can-give)
-- [How the game reads this repository](#how-the-game-reads-this-repository)
-- [History](#history)
+- [Games](#games)
+- [Add another game](#add-another-game)
+- [How a game reads this repository](#how-a-game-reads-this-repository)
 
-## Codes right now
+## Games
 
-| Code | Gives | Runs out | Uses |
-| --- | --- | --- | --- |
-| `LASTMAN` | 30 lunches | Never | No limit |
-| `ROUNDTHREE` | 15 lunches and a ring for Atlas | Never | First 500 players |
-
-This table is only for people. The game reads `Codes.json`.
-
-## Add a code
-
-1. Open [`Codes.json`](Codes.json) and press the pencil.
-2. Copy a block, paste it after the last one and change it. Every block except the last needs a comma after its `}`.
-3. Press **Commit changes**.
-4. Add a row to the table above and to the history below.
-
-```json
-{
-  "codes": [
-    { "code": "LASTMAN", "lunches": 30 },
-    { "code": "WEEKEND", "lunches": 50, "men": 5, "expires": "2027-01-04" }
-  ]
-}
-```
-
-If the file has a typing mistake, such as a missing comma, servers keep using the last version that worked. New servers can't read any codes until it is fixed.
-
-## What a code can hold
-
-Only `code` is required. Give it at least one reward.
-
-| Field | Example | What it does |
+| Game | Codes file | Guide and current codes |
 | --- | --- | --- |
-| `code` | `"LASTMAN"` | What players type. Capitals and spaces don't matter. 40 characters at most. |
-| `lunches` | `30` | Lunches to spend in the locker and on hats. |
-| `men` | `5` | Men sent home, as a percentage of that player's goal for the day. `5` is 50 men on the first Monday, and far more later on. |
-| `rings` | `1` | Rings for Atlas, kept in the SHOP until used. |
-| `feasts` | `1` | "Lunch Is on Me" boosts, kept in the SHOP until used. |
-| `title` | `"EARLY SHIFT"` | A title from the list below. |
-| `expires` | `"2027-01-04"` | The last day it works, as year-month-day, in UTC. Leave it out for no end date. |
-| `limit` | `500` | How many players can use it across all servers. Leave it out for no limit. |
+| Last Man Standing | [Codes.json](Games/Last%20Man%20Standing/Codes.json) | [Open](Games/Last%20Man%20Standing/README.md) |
 
-Each player can use a code once.
+## Add another game
 
-## Change or stop a code
+1. Make `Games/<Game>/Codes.json` and `Games/<Game>/README.md`. Copying the ones from Last Man Standing is the quickest start.
+2. Copy `ServerScriptService.CodeManager` into the game and change the folder name in its two attributes, `Public` and `Private`. Spaces are written as `%20`.
+3. Change what a code can give in that script, since each game has its own rewards.
+4. Add a row to the table above.
 
-- **Stop a code:** delete its block. Players keep what they already got.
-- **Change a reward:** edit it. Players who already used the code can't use it again.
-- **Run an old code again:** give it a new name. Used codes are remembered by name.
+## How a game reads this repository
 
-## Titles you can give
-
-Any title in the game except the leaderboard ones and THE FOREMAN. For example `EARLY SHIFT`, `OLD MONEY`, `SHOW-OFF` or `UNDERDOG`. Write it exactly as the game shows it.
-
-## How the game reads this repository
-
-A server fetches `Codes.json` when somebody types a code, at most once every 10 seconds. There are two ways to let it in:
+Each game reads only its own `Codes.json`. A server fetches it when somebody types a code, at most once every 10 seconds. There are two ways to let it in:
 
 | | Public repository | Private repository |
 | --- | --- | --- |
@@ -79,13 +34,7 @@ A server fetches `Codes.json` when somebody types a code, at most once every 10 
 To keep it private:
 
 1. On GitHub, open **Settings > Developer settings > Personal access tokens > Fine-grained tokens** and make one with access to **only this repository** and **Contents: Read-only**.
-2. On the Roblox Creator Dashboard, open the game, then **Secrets > Create Secret**.
+2. On the Roblox Creator Dashboard, open each game that uses codes, then **Secrets > Create Secret**.
 3. Name it `CodesToken`, paste the token and set the domain to `api.github.com`.
 
 The game uses the secret when it finds one, and the public address when it doesn't. When the token expires, make a new one and replace the secret.
-
-## History
-
-| Date | Change |
-| --- | --- |
-| 2026-12-26 | First two codes: `LASTMAN` and `ROUNDTHREE`. |
